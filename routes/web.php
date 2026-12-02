@@ -6,6 +6,10 @@ use App\Http\Controllers\PasienController;
 use App\Http\Controllers\DokterController;
 use App\Http\Controllers\RuangPoliController;
 use App\Http\Controllers\obatController;
+use App\Http\Controllers\PostmanDataDokterController;
+
+Route::get('/wilayah', [PostmanDataDokterController::class, 'index']);
+
 
 Route::get('/', function () {
     return view('welcome');
