@@ -5,7 +5,10 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PasienController;
 use App\Http\Controllers\DokterController;
 use App\Http\Controllers\RuangPoliController;
-use App\Http\Controllers\ObatController;
+use App\Http\Controllers\obatController;
+use App\Http\Controllers\ReferensiObatController;
+
+Route::get('/referensi-obat', [ReferensiObatController::class, 'index']);
 
 Route::get('/', function () {
     return view('welcome');
@@ -21,7 +24,7 @@ Route::get('/pasien/daftar', [PasienController::class, 'index'])->name('pasien.d
 Route::get('/dokter', [DokterController::class, 'index'])->name('dokter.index');
 Route::get('/ruang-poli', [RuangPoliController::class, 'index'])->name('ruang-poli.index');
 Route::get('/ruangan', [RuangPoliController::class, 'index'])->name('ruangan.index');
-Route::get('/obat', [ObatController::class, 'index'])->name('obat.index');
+Route::get('/obat', [obatController::class, 'index'])->name('obat.index');
 
 Route::middleware(['auth'])->group(function () {
 

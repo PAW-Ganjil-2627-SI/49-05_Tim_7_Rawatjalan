@@ -16,9 +16,6 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // ==========================================
-        // 1. DATA AKUN PETUGAS (SEMUA ROLE / FITUR)
-        // ==========================================
         $akunList = [
             ['username' => 'admin',    'name' => 'Admin Klinik',     'email' => 'admin@klinik.com',    'role' => 'admin'],
             ['username' => 'pasien',   'name' => 'Petugas Pasien',   'email' => 'pasien@klinik.com',   'role' => 'pasien'],
@@ -49,9 +46,6 @@ class DatabaseSeeder extends Seeder
             User::updateOrCreate($uniqueKey, $dataUser);
         }
 
-        // ==========================================
-        // 2. DATA DUMMY FITUR PASIEN
-        // ==========================================
         if (Schema::hasTable('pasien')) {
             Pasien::updateOrCreate(
                 ['Nomor_Rekam_Medis' => 100001],
@@ -71,9 +65,6 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        // ==========================================
-        // 3. DATA DUMMY FITUR DOKTER
-        // ==========================================
         if (Schema::hasTable('data_dokter')) {
             $dokterTable = DB::table('data_dokter');
             if ($dokterTable->count() === 0) {
@@ -99,9 +90,6 @@ class DatabaseSeeder extends Seeder
             }
         }
 
-        // ==========================================
-        // 4. DATA DUMMY FITUR RUANG POLI
-        // ==========================================
         if (Schema::hasTable('ruang_polis')) {
             if (RuangPoli::count() === 0) {
                 RuangPoli::create([
@@ -117,9 +105,6 @@ class DatabaseSeeder extends Seeder
             }
         }
 
-        // ==========================================
-        // 5. DATA DUMMY FITUR OBAT
-        // ==========================================
         if (Schema::hasTable('obat')) {
             if (obat::count() === 0) {
                 obat::create([

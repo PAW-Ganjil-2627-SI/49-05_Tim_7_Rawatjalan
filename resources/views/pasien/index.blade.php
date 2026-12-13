@@ -32,11 +32,8 @@
         </div>
     </section>
 
-    {{-- Formulir Tambah/Edit hanya muncul setelah login --}}
     @auth
         @include('pasien.form')
     @endauth
 
-    {{-- Jika tabel daftar pasien ada di file terpisah (misal pasien.table), panggil di sini di luar @auth --}}
-    {{-- @include('pasien.table') --}}
 @endsection
