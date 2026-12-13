@@ -49,3 +49,10 @@ Route::middleware(['auth'])->group(function () {
         Route::resource('obat', obatController::class)->except(['index', 'show']);
     });
 });
+
+Route::get('/api/dokter', function () {
+    return \App\Models\Dokter::select('sip',
+        'nama',
+        'spesialis',
+        'kontak')->get();
+});
