@@ -49,3 +49,7 @@ Route::middleware(['auth'])->group(function () {
         Route::resource('obat', obatController::class)->except(['index', 'show']);
     });
 });
+
+Route::get('/api/ruang-poli', function () {
+    return \App\Models\RuangPoli::all();
+});
